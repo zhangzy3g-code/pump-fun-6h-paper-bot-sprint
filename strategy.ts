@@ -4,8 +4,10 @@
 //
 // Idea: pump.fun bonding curves mostly bleed out; a few run. The edge, if any, is
 // catching a curve while fresh buy pressure is accelerating and cutting it fast
-// when it turns. So: one small buy per coin (0.1 SOL), a tight -5% stop, a
-// trailing stop armed at +12%, a hard +50% take-profit, and a 600-slot max hold.
+// when it turns. So: one buy per coin sized by the 1%-of-reserve cap (stakeSol
+// 0.5 makes the cap bind on every coin in range, so size tracks curve depth),
+// a tight -5% stop, a trailing stop armed at +12%, a hard +50% take-profit,
+// and a 600-slot max hold.
 // Fees are ~1.25% per side plus a flat 105k-lamport tx fee per order, so a
 // round trip costs ~2.7% of a 0.1 SOL stake — a trade must move >3% to pay.
 // Small stakes across many coins spread that cost; the 20-coin round-trip
@@ -88,7 +90,7 @@ export const DEFAULT_PARAMS: Params = {
   minRqSol: 2,
   maxRqSol: 50,
   minAge: 300,
-  stakeSol: 0.1,
+  stakeSol: 0.5,
   minBuySol: 0.01,
   buySlipBps: 800,
   stopLoss: 0.05,
@@ -99,7 +101,7 @@ export const DEFAULT_PARAMS: Params = {
   cooldown: 150,
   maxEntries: 1,
   maxMain: 4,
-  maxExposureSol: 3,
+  maxExposureSol: 10,
   targetCoins: 30,
   paceSecs: 21_600,
   probeSol: 0.015,
